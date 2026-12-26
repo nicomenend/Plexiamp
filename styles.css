@@ -530,4 +530,9 @@ button { cursor: pointer; }
   bottom: 94px;   /* 24 + 58 + 12 */
   background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
+/* Para que no salga el volumen en celular*/
 .red-flotante--tiktok { bottom: 164px; background: #000; }
+/* Sin barra de volumen en pantallas táctiles: se usan los botones del teléfono */
+@media (hover: none) and (pointer: coarse) {
+  .volumen-vertical { display: none; }
+}
