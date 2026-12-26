@@ -1,0 +1,533 @@
+/* =========================================================
+   1. VARIABLES: cambia aquí colores, fuentes y medidas
+   ========================================================= */
+:root {
+  --color-fondo: #0d0d0d;          /* negro mate */
+  --color-superficie: #171716;     /* tarjetas y carrito */
+  --color-borde: #2e2b25;
+  --color-texto: #f1ede4;          /* blanco crema */
+  --color-texto-suave: #a8a296;
+  --color-dorado: #c9a45c;         /* latón */
+  --color-dorado-claro: #e2c381;   /* hover */
+
+  --fuente-titulos: "Oswald", "Arial Narrow", sans-serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+
+  --radio: 8px;
+  --ancho-maximo: 1150px;
+  --margen-lateral: clamp(16px, 4vw, 40px);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
+}
+
+h1, h2, h3, .logo {
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-dorado-claro); outline-offset: 3px; }
+
+/* =========================================================
+   3. BOTONES
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--color-dorado);
+  border-radius: var(--radio);
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.2s;
+}
+.btn--dorado { background: var(--color-dorado); color: #14110a; }
+.btn--dorado:hover { background: var(--color-dorado-claro); }
+.btn--borde { background: transparent; color: var(--color-dorado); }
+.btn--borde:hover { background: rgba(201, 164, 92, 0.12); }
+
+/* =========================================================
+   4. ENCABEZADO
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--margen-lateral);
+  background: rgba(13, 13, 13, 0.95);
+  border-bottom: 1px solid var(--color-borde);
+}
+.logo { font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.logo span { color: var(--color-dorado); }
+.nav { display: flex; gap: 28px; color: var(--color-texto-suave); }
+.nav a:hover { color: var(--color-dorado); }
+
+.btn-carrito {
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  white-space: nowrap;
+}
+.btn-carrito:hover { border-color: var(--color-dorado); }
+.contador {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--color-dorado);
+  color: #14110a;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   5. PORTADA
+   ========================================================= */
+.hero {
+  padding: clamp(56px, 10vw, 120px) var(--margen-lateral);
+  text-align: center;
+  background: radial-gradient(ellipse at top, #2a2316 0%, var(--color-fondo) 70%);
+  border-bottom: 1px solid var(--color-borde);
+}
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); margin: 8px 0; }
+.hero__etiqueta {
+  color: var(--color-dorado);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+}
+.hero__texto { color: var(--color-texto-suave); margin-bottom: 28px; }
+
+/* =========================================================
+   6. CATÁLOGO Y TARJETAS
+   ========================================================= */
+.catalogo {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 56px var(--margen-lateral);
+}
+.catalogo h2 { font-size: 2rem; text-align: center; }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px 0 32px;
+}
+.filtro {
+  padding: 8px 20px;
+  background: transparent;
+  color: var(--color-texto-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+}
+.filtro:hover { border-color: var(--color-dorado); }
+.filtro.activo {
+  background: var(--color-dorado);
+  border-color: var(--color-dorado);
+  color: #14110a;
+  font-weight: 600;
+}
+
+/* Las columnas se ajustan solas al ancho de la pantalla */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.tarjeta:hover { transform: translateY(-4px); border-color: var(--color-dorado); }
+
+.tarjeta__imagen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: #111;
+  border-bottom: 1px solid var(--color-borde);
+}
+.tarjeta__imagen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  object-fit: contain;
+}
+.tarjeta__imagen img[hidden] { display: none; }
+.tarjeta__sin-imagen { color: #6d685e; font-size: 0.85rem; }
+
+.tarjeta__cuerpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 18px; }
+.tarjeta__categoria {
+  color: var(--color-dorado);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.tarjeta__descripcion { flex: 1; color: var(--color-texto-suave); font-size: 0.9rem; }
+.tarjeta__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.tarjeta__precio { font-family: var(--fuente-titulos); font-size: 1.35rem; }
+
+/* =========================================================
+   7. CARRITO (panel lateral)
+   ========================================================= */
+.carrito {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100%);
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: none;
+  border-left: 1px solid var(--color-borde);
+}
+.carrito::backdrop { background: rgba(0, 0, 0, 0.7); }
+.carrito__contenido { padding: 20px; }
+.carrito__cabecera { display: flex; align-items: center; justify-content: space-between; }
+.btn-cerrar { background: none; border: none; color: var(--color-texto); font-size: 2rem; line-height: 1; }
+.carrito__vacio { margin: 24px 0; color: var(--color-texto-suave); }
+
+.item { padding: 14px 0; border-bottom: 1px solid var(--color-borde); }
+.item__fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.item__fila + .item__fila { margin-top: 8px; }
+.item__cantidad { display: flex; align-items: center; gap: 10px; }
+.item__cantidad button {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+.item__cantidad button:hover { border-color: var(--color-dorado); }
+.item__eliminar {
+  background: none;
+  border: none;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.carrito__total {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  font-size: 1.3rem;
+}
+.carrito__total strong { color: var(--color-dorado); }
+
+.pedido { display: flex; flex-direction: column; gap: 12px; }
+.pedido label { color: var(--color-texto-suave); font-size: 0.85rem; }
+.pedido input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* =========================================================
+   8. AVISO Y PIE DE PÁGINA
+   ========================================================= */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  width: max-content;
+  max-width: 90%;
+  padding: 12px 20px;
+  border-radius: var(--radio);
+  background: var(--color-dorado);
+  color: #14110a;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+.footer {
+  padding: 40px var(--margen-lateral);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+.footer .logo { color: var(--color-texto); margin-bottom: 8px; }
+.footer__legal { max-width: 560px; margin: 16px auto 0; font-size: 0.78rem; }
+
+/* =========================================================
+   9. CELULAR
+   ========================================================= */
+@media (max-width: 600px) {
+  .nav { display: none; }
+  .logo { font-size: 1.05rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+/* =========================================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================= */
+.whatsapp-flotante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.whatsapp-flotante:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-flotante img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+/*FONDO DE GUITARRA*/
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("images/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 80vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
+/*Para que suene la musica*/
+.marshall-player {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(15, 15, 15, 0.85);
+  border: 1px solid #c5a059;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.btn-sonido {
+  background: transparent;
+  color: #c5a059;
+  border: 1px solid #c5a059;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-sonido:hover {
+  background: #c5a059;
+  color: #111;
+}
+
+/* Reproductor vertical pegado al lado izquierdo de la portada.
+   Para moverlo: cambia "left" (distancia al borde) o "top" (altura).
+   Para cambiar el tamaño: edita las 3 variables de abajo. */
+.control-volumen {
+  --boton: 72px;          /* ancho y alto del botón play/pausa */
+  --barra-largo: 300px;   /* largo de la barra de volumen */
+  --barra-grosor: 16px;   /* grosor de la barra */
+  --bolita: 30px;         /* tamaño de la bolita que se arrastra */
+
+  position: absolute;
+  left: clamp(10px, 5vw, 110px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.control-volumen .btn-sonido {
+  width: var(--boton);
+  height: var(--boton);
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Contenedor de la barra: la barra es horizontal y se gira 90° para quedar vertical */
+.volumen-vertical {
+  position: relative;
+  width: var(--boton);
+  height: var(--barra-largo);
+}
+
+/* La parte dorada crece de abajo hacia arriba según --v (0 a 1, lo actualiza app.js) */
+#slider-volumen {
+  --v: 0.5;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--barra-largo);
+  height: var(--barra-grosor);
+  margin: calc(var(--barra-grosor) / -2) 0 0 calc(var(--barra-largo) / -2);
+  transform: rotate(-90deg);
+  touch-action: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right,
+    #c5a059 calc(var(--bolita) / 2 + (100% - var(--bolita)) * var(--v)),
+    #3a3a3a calc(var(--bolita) / 2 + (100% - var(--bolita)) * var(--v)));
+  border-radius: 999px;
+}
+#slider-volumen::-webkit-slider-runnable-track {
+  height: var(--barra-grosor);
+  background: transparent;
+}
+#slider-volumen::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--bolita);
+  height: var(--bolita);
+  margin-top: calc((var(--barra-grosor) - var(--bolita)) / 2);
+  background: #c5a059;
+  border: 3px solid #111;
+  border-radius: 50%;
+}
+#slider-volumen::-moz-range-track { height: var(--barra-grosor); background: transparent; }
+#slider-volumen::-moz-range-thumb {
+  width: var(--bolita);
+  height: var(--bolita);
+  box-sizing: border-box;
+  background: #c5a059;
+  border: 3px solid #111;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   BOTÓN COMPRAR DEL CARRITO
+   ========================================================= */
+.btn-comprar {
+  display: block;
+  width: 100%;
+  letter-spacing: 0.1em;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =========================================================
+   AJUSTES PARA TABLET Y CELULAR
+   ========================================================= */
+/* Deja espacio a los lados para que el texto no choque con el reproductor */
+@media (max-width: 1300px) {
+  .hero { padding-left: 140px; padding-right: 140px; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding-left: 84px; padding-right: 84px; }
+  .hero h1 { font-size: 8vw; }
+  .control-volumen { --boton: 56px; --barra-largo: 210px; --barra-grosor: 14px; --bolita: 26px; }
+  /* El aviso se mueve a la izquierda para no tapar los botones flotantes */
+  .aviso {
+    left: 16px;
+    bottom: 24px;
+    max-width: calc(100% - 100px);
+    transform: translateY(20px);
+  }
+  .aviso.visible { transform: translateY(0); }
+}
+
+/* Celular en horizontal u otras pantallas bajas: reproductor más compacto */
+@media (max-height: 520px) {
+  .control-volumen { --boton: 48px; --barra-largo: 140px; --barra-grosor: 12px; --bolita: 22px; gap: 12px; }
+}
+
+/* =========================================================
+   BOTONES FLOTANTES DE INSTAGRAM Y TIKTOK
+   (mismo tamaño y estilo que el de WhatsApp, apilados encima)
+   ========================================================= */
+.red-flotante {
+  position: fixed;
+  right: 24px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.red-flotante:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2); }
+.red-flotante img { width: 34px; height: 34px; object-fit: contain; }
+.red-flotante--instagram {
+  bottom: 94px;   /* 24 + 58 + 12 */
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.red-flotante--tiktok { bottom: 164px; background: #000; }

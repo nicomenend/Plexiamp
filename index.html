@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parlantes y audífonos Marshall. Haz tu pedido en línea.">
+  <title>Plexi Amp | Parlantes y audífonos Marshall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="header">
+    <a href="#" class="logo">Plexi <span>AMP</span></a>
+    <nav class="nav">
+      <a href="#catalogo">Catálogo</a>
+
+    </nav>
+    <button type="button" class="btn-carrito" id="abrir-carrito">
+      Carrito <span class="contador" id="contador-carrito">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== PORTADA ===== -->
+    <section class="hero">
+      <p class="hero__etiqueta">Parlantes y audífonos</p>
+      <h1>Sube el volumen</h1>
+      <p class="hero__texto">Sonido con carácter de escenario para tu casa y para la calle.</p>
+      <a href="#catalogo" class="btn btn--dorado">Ver catálogo</a>
+
+      <!-- Reproductor vertical: barra de volumen arriba y play/pausa abajo (ver .control-volumen en styles.css) -->
+      <div class="control-volumen" role="group" aria-label="Música de fondo">
+        <div class="volumen-vertical">
+          <input type="range" id="slider-volumen" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen">
+        </div>
+        <button type="button" id="btn-play" class="btn-sonido" aria-label="Reproducir música">▶</button>
+      </div>
+      <audio id="pista-audio" src="images/riff.mp4" preload="none" loop></audio>
+    </section>
+
+    <!-- ===== CATÁLOGO ===== -->
+    <section class="catalogo" id="catalogo">
+      <h2>Catálogo</h2>
+
+      <!-- data-categoria debe coincidir con "categoria" en productos.js -->
+      <div class="filtros" id="filtros">
+        <button type="button" class="filtro activo" data-categoria="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-categoria="parlantes" aria-pressed="false">Parlantes</button>
+        <button type="button" class="filtro" data-categoria="audifonos" aria-pressed="false">Audífonos</button>
+      </div>
+
+      <!-- Las tarjetas se generan desde app.js -->
+      <div class="grid" id="grid-productos"></div>
+    </section>
+  </main>
+
+  <!-- Molde de una tarjeta de producto -->
+  <template id="plantilla-producto">
+    <article class="tarjeta">
+      <div class="tarjeta__imagen">
+        <img alt="" loading="lazy">
+        <span class="tarjeta__sin-imagen">Foto del producto</span>
+      </div>
+      <div class="tarjeta__cuerpo">
+        <p class="tarjeta__categoria"></p>
+        <h3 class="tarjeta__nombre"></h3>
+        <p class="tarjeta__descripcion"></p>
+        <div class="tarjeta__pie">
+          <span class="tarjeta__precio"></span>
+          <button type="button" class="btn btn--dorado tarjeta__boton">Comprar</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- ===== CARRITO (panel lateral) ===== -->
+  <dialog class="carrito" id="carrito" aria-labelledby="titulo-carrito">
+    <div class="carrito__contenido">
+      <div class="carrito__cabecera">
+        <h2 id="titulo-carrito">Tu carrito</h2>
+        <button type="button" class="btn-cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
+      </div>
+
+      <p class="carrito__vacio" id="carrito-vacio">Todavía no has agregado productos.</p>
+      <ul class="carrito__lista" id="carrito-lista"></ul>
+
+      <div class="carrito__total">
+        <span>Total</span>
+        <strong id="carrito-total">$0.00</strong>
+      </div>
+
+      <!-- El enlace (href) se arma en app.js con los productos del carrito -->
+      <a id="btn-comprar" class="btn btn--dorado btn-comprar" target="_blank" rel="noopener" aria-disabled="true">COMPRAR</a>
+    </div>
+  </dialog>
+
+  <!-- Aviso breve al agregar un producto -->
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a id="btn-whatsapp-flotante" class="whatsapp-flotante" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+    <img src="images/whatsapp.png" alt="WhatsApp">
+  </a>
+
+  <!-- Botones flotantes de redes sociales (los enlaces se configuran en CONFIG, app.js) -->
+  <!-- Botones flotantes de redes sociales (los enlaces se configuran en CONFIG, app.js) -->
+  <a id="btn-instagram" class="red-flotante red-flotante--instagram" target="_blank" rel="noopener" aria-label="Instagram">
+    <img src="images/instagram.svg" alt="Instagram">
+  </a>
+  <a id="btn-tiktok" class="red-flotante red-flotante--tiktok" target="_blank" rel="noopener" aria-label="TikTok">
+    <img src="images/tiktok.svg" alt="TikTok">
+  </a>
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="footer" id="contacto">
+    <p class="logo">PLEXI <span>AMP</span></p>
+    <p>Pedidos y consultas por WhatsApp</p>
+    <p class="footer__legal">
+      Tienda independiente, sin afiliación con Marshall Group. Marshall y los nombres
+      de sus productos son marcas de sus respectivos propietarios.
+    </p>
+  </footer>
+
+  <!-- El orden importa: primero los datos, después la lógica -->
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
