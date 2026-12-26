@@ -536,3 +536,9 @@ button { cursor: pointer; }
 @media (hover: none) and (pointer: coarse) {
   .volumen-vertical { display: none; }
 }
+
+/* En celular se acerca al cuerpo de la guitarra. Mueve el 22% para cambiar el encuadre */
+@media (max-width: 600px) {
+  .hero { background-position: 22% center; }
+}
+
